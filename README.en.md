@@ -69,6 +69,12 @@ Paste this prompt into any DSH session and the agent installs it for you:
 - **invariants source package move (only affects local typecheck)**: the final snapshot moved the `@deepseek-ai/dsh-invariants` source package from `packages/support/invariants` to `packages/runtime-diagnostics/invariants`, and the devDependencies paths have been updated accordingly; the service name `invariants` and the registration protocol are unchanged, so runtime is unaffected.
 - **Real-machine boot verification**: after starting web on the final snapshot (`snapshots/20260812T172954Z-final`), the `window.__DSH_BOOT__` manifest contains `@dsh-external/dsh-input-history`, and `/plugins/@dsh-external/dsh-input-history/client.js` returns 200; the boot manifest likewise contains this plugin after an npm rc.5 consumer starts `dsh web`. The relied-upon input façade `conversation.input.for(actx).setDraft()` and `ConversationSnapshot.nodes` contracts remain unchanged on the final snapshot and rc.5 (neither the `views` field added in 0811 nor `InputState.imageIds` affects the nodes/draft contracts this plugin reads). Typecheck, build, and 18 unit tests pass against the final snapshot baseline.
 
+### dsh-v0.3.0-rc.1 ~ rc.3 compatibility notes (v0.1.36)
+
+- Declares support for dsh-v0.3.0-rc.1 / rc.2 / rc.3 (verified live 2026-12-17: active with zero adaptation on rc.3; since rc.1 the 0.3.0 line is the default install — Cordis 4.0.0-rc.12, the session responsibility re-split and the standardized front-end artifact loading do not touch this plugin's injection surface, as it only relies on the `conversation.input.*` slots and the `inputTriggers` service, both unchanged across the 0.3.0 line)
+- Back-fill: for the host range of each release from v0.1.28 to v0.1.36, [compatibility.json](compatibility.json) is authoritative (maintained at every release; this changelog lagged behind)
+
+
 ### dsh-v0.1.2-rc.1 compatibility notes (v0.1.8)
 
 - **Verification**: alpha.5 → rc.1 is version-bump-only upstream (252 files, zero code diff); verified live on rc.1, no code changes needed. The alpha.1–alpha.5 range above remains compatible
