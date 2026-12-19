@@ -59,9 +59,9 @@ dsh plugin --profile web add link:/path/to/dsh-input-history
 
 （npm 发版不再发布 `cordis` 名义的 vendored 包），本插件已迁移（peer 声明 `@deepseek-ai/cordis: ^4.0.1-rc.1`，npm rc.5 基线上为 `4.0.1-rc.4`），纯 `npm install` 不再报 ERESOLVE。
 
-### dsh-v0.3.0-rc.1 ~ rc.3 兼容要点（v0.1.36）
+### dsh-v0.3.0-rc.1 ~ rc.4 兼容要点（v0.1.36）
 
-- 声明支持 dsh-v0.3.0-rc.1 / rc.2 / rc.3（2026-12-17 实机验证：rc.3 上本插件 active 零适配；rc.1 起 0.3.0 成为默认安装版，Cordis 4.0.0-rc.12、Session 职责重拆、前端产物加载标准化均不触及本插件注入面——本插件只依赖 `conversation.input.*` 插槽与 `inputTriggers` 服务，两者在 0.3.0 线保持不变）
+- 声明支持 dsh-v0.3.0-rc.1 / rc.2 / rc.3 / rc.4（2026-12-19 实机验证：rc.4 上本插件 active 零适配；rc.1 起 0.3.0 成为默认安装版，Cordis 4.0.0-rc.12、Session 职责重拆、前端产物加载标准化均不触及本插件注入面——本插件只依赖 `conversation.input.*` 插槽与 `inputTriggers` 服务，两者在 0.3.0 线保持不变）
 - 补登：v0.1.28 → v0.1.36 期间各版本的宿主支持范围以 [compatibility.json](compatibility.json) 为准（该文件每次发版均有维护，变更记录未同步）
 
 
